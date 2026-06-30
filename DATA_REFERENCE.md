@@ -68,26 +68,32 @@ This repo is a **data-package / guide** repo (a fork of
 `neo4j-graph-examples/icij-offshoreleaks`). It is the *knowledge and tooling
 layer*, not the bulk data.
 
-**The raw data files were intentionally removed** in commit `352f1bf`
+The raw data files were intentionally removed upstream in commit `352f1bf`
 (*"remove data files - now hosted in s3 bucket - updated in OLDB website"*,
-2023-12-04) and are now served from ICIJ's own hosting. The files that used to
-live here were:
+2023-12-04). **They have since been restored to this branch** (re-fetched from
+ICIJ hosting) and are tracked via **Git LFS** per `.gitattributes`. The vendored
+files (~973 MB total):
 
-| Former path | Description |
-|---|---|
-| `data/icij-offshoreleaks-4.4.26.dump` | Full Neo4j 4.4 database dump (Git LFS) |
-| `data/icij-offshoreleaks-5.13.0.dump` | Full Neo4j 5.13 database dump (Git LFS) |
-| `raw-data/csv_bahamas_leaks.2017-12-19.zip` | Bahamas Leaks, CSV export |
-| `raw-data/csv_offshore_leaks.2018-02-14.zip` | Offshore Leaks (2013), CSV export |
-| `raw-data/csv_panama_papers.2018-02-14.zip` | Panama Papers, CSV export |
-| `raw-data/csv_paradise_papers.2018-02-14.zip` | Paradise Papers, CSV export |
-| `raw-data/full-oldb.LATEST.zip` | Full combined database, CSV export |
+| Path | Size | Description |
+|---|---|---|
+| `data/icij-offshoreleaks-4.4.26.dump` | 475 MB | Full Neo4j 4.4 database dump (LFS) |
+| `data/icij-offshoreleaks-5.13.0.dump` | 365 MB | Full Neo4j 5.13 database dump (LFS) |
+| `raw-data/full-oldb.LATEST.zip` | 73 MB | Full combined database, CSV export (LFS) |
+| `raw-data/csv_paradise_papers.2018-02-14.zip` | 30 MB | Paradise Papers, CSV export (LFS) |
+| `raw-data/csv_panama_papers.2018-02-14.zip` | 17 MB | Panama Papers, CSV export (LFS) |
+| `raw-data/csv_offshore_leaks.2018-02-14.zip` | 10 MB | Offshore Leaks (2013), CSV export (LFS) |
+| `raw-data/csv_bahamas_leaks.2017-12-19.zip` | 4.5 MB | Bahamas Leaks, CSV export (LFS) |
 
 Earlier history also tracked dumps targeting Neo4j 4.2 / 4.3 / 4.4
 (`icij-offshoreleaks-42/43/44.dump`), as recorded in `relate.project-install.json`.
 
-**What remains in the repo today** is everything you need to *understand and
-work with* the data:
+> **Working with LFS:** to get the actual file contents (not just the pointer
+> text), the consumer needs `git-lfs` installed (`git lfs install`); a normal
+> `git clone` then materializes the files, or run `git lfs pull`. Without
+> git-lfs the working tree holds small pointer files instead of the data.
+
+**Also in the repo** is everything you need to *understand and work with* the
+data:
 
 - The **data model** and Neo4j Browser **guides** (`documentation/`).
 - A **GraphQL schema** + runnable API server (`graphql/`).
@@ -242,7 +248,9 @@ GraphQL schema. Treat most as **optional/nullable** except where noted.
 
 ## 5. Where to get the actual data
 
-The raw data is hosted by ICIJ (no longer in this repo):
+The raw data is **vendored into this branch** under `data/` and `raw-data/`
+(via Git LFS — see [§2](#2-what-is-and-isnt-in-this-repository)). It is also
+hosted by ICIJ, which is the authoritative source for the latest release:
 
 - **Database download portal & search UI:** <https://offshoreleaks.icij.org/>
   (the "Download the database" link provides the current CSV and Neo4j dump
@@ -524,6 +532,15 @@ ORDER BY count DESC;
 ├── README.adoc                       # Neo4j data-package descriptor + setup guide
 ├── relate.project-install.json       # Neo4j Desktop/Relate install manifest (dump versions + plugins)
 ├── DATA_REFERENCE.md                 # ← this file
+├── data/                             # Neo4j database dumps (Git LFS)
+│   ├── icij-offshoreleaks-4.4.26.dump
+│   └── icij-offshoreleaks-5.13.0.dump
+├── raw-data/                         # CSV exports, one zip per investigation + combined (Git LFS)
+│   ├── full-oldb.LATEST.zip
+│   ├── csv_panama_papers.2018-02-14.zip
+│   ├── csv_paradise_papers.2018-02-14.zip
+│   ├── csv_offshore_leaks.2018-02-14.zip
+│   └── csv_bahamas_leaks.2017-12-19.zip
 ├── bloom/
 │   └── icij-offshoreleaks.bloom-perspective   # ⚠ leftover/mismatched perspective (see note)
 ├── code/                             # Connect-and-query samples
